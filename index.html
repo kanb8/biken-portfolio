@@ -156,6 +156,18 @@
       z-index: 0;
     }
 
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 1;
+      opacity: 0.78;
+      pointer-events: none;
+    }
+
     /* Cinematic film strip animation */
     .film-strip {
       position: absolute;
@@ -592,23 +604,18 @@
     .project-card {
       position: relative;
       overflow: hidden;
-      aspect-ratio: 16/10;
+      aspect-ratio: 16/9;
       background: var(--ash);
       cursor: none;
     }
 
     .project-card.large {
-      aspect-ratio: 16/10;
+      aspect-ratio: 16/9;
     }
 
     .project-bg {
       position: absolute;
       inset: 0;
-      transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    }
-
-    .project-card:hover .project-bg {
-      transform: scale(1.05);
     }
 
     /* Cinematic placeholder backgrounds */
@@ -823,8 +830,67 @@
     /* CLIENTS */
     .clients {
       background: var(--black);
-      padding: 6rem 4rem;
+      padding: 6rem 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
       text-align: center;
+    }
+
+    .clients-rows {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .clients-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .client-logo-card {
+      width: 176px;
+      height: 96px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 4px;
+      box-sizing: border-box;
+      transition: background 0.3s, border-color 0.3s, transform 0.3s;
+    }
+
+    .client-logo-card:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(200, 82, 42, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .client-logo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      .clients {
+        padding: 4.5rem 1.25rem;
+      }
+
+      .client-logo-card {
+        width: calc(50% - 6px);
+        max-width: 176px;
+        height: 88px;
+        padding: 14px 16px;
+      }
     }
 
     .clients-label {
@@ -1312,6 +1378,338 @@
     .letterbox-bottom.open {
       height: 60px;
     }
+
+    /* Section layout helpers (match original desktop layout) */
+    .work-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      grid-auto-rows: 1fr;
+      margin-bottom: 12px;
+    }
+
+    .photo-header {
+      padding: 0 4rem;
+      margin-bottom: 3rem;
+    }
+
+    .current-section {
+      background: var(--ash);
+      padding: 8rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .education-section {
+      background: var(--ash);
+      padding: 7rem 4rem;
+    }
+
+    .education-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+
+    .education-card {
+      background: var(--black);
+      padding: 3rem;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      transition: border-color 0.4s;
+    }
+
+    /* Hide custom cursor on touch devices */
+    @media (hover: none), (pointer: coarse) {
+      body,
+      .project-card,
+      .project-card[data-video],
+      .cta-btn,
+      .lightbox-close,
+      .ep-row,
+      .kn-card {
+        cursor: auto !important;
+      }
+
+      .cursor,
+      .cursor-ring {
+        display: none !important;
+      }
+    }
+
+    /* RESPONSIVE — TABLET & MOBILE */
+    @media (max-width: 900px) {
+      html {
+        overflow-x: hidden;
+      }
+
+      nav {
+        padding: 1.4rem 1.75rem;
+      }
+
+      .nav-links {
+        gap: 1.5rem;
+      }
+
+      section {
+        padding: 5rem 1.75rem;
+      }
+
+      .services,
+      .process,
+      .testimonial,
+      .contact,
+      .current-section,
+      .education-section {
+        padding: 5rem 1.75rem;
+      }
+
+      .services-grid,
+      .process-steps {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .process-header {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+      }
+
+      .photo-header {
+        padding: 0 1.75rem;
+      }
+
+      footer {
+        padding: 2.5rem 1.75rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        height: 100svh;
+        min-height: 540px;
+        padding: 2.5rem 1.25rem 3rem;
+      }
+
+      .origin-badge {
+        margin-bottom: 1.5rem;
+        padding: 0.35rem 0.85rem;
+      }
+
+      .hero-eyebrow {
+        font-size: 0.58rem;
+        letter-spacing: 0.25em;
+        margin-bottom: 1rem;
+      }
+
+      .hero-title {
+        font-size: clamp(3.1rem, 13vw, 4.5rem);
+        margin-bottom: 1.25rem;
+      }
+
+      .hero-sub {
+        gap: 1rem;
+      }
+
+      .hero-line {
+        width: 32px;
+        flex-shrink: 0;
+      }
+
+      .hero-sub p {
+        font-size: 0.62rem;
+        letter-spacing: 0.12em;
+      }
+
+      .scroll-indicator {
+        display: none;
+      }
+
+      section {
+        padding: 4.5rem 1.25rem;
+      }
+
+      .section-label {
+        font-size: 0.82rem;
+        letter-spacing: 0.22em;
+        gap: 0.9rem;
+        margin-bottom: 2rem;
+      }
+
+      .section-label::before {
+        width: 24px;
+        flex-shrink: 0;
+      }
+
+      .work-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 2.5rem;
+      }
+
+      .work-title {
+        font-size: clamp(2.4rem, 10vw, 3.2rem);
+      }
+
+      .work-row {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+      }
+
+      [id$="Dropdown"] {
+        position: static !important;
+      }
+
+      .project-info {
+        padding: 1.25rem;
+      }
+
+      .project-type {
+        font-size: 0.55rem;
+        letter-spacing: 0.2em;
+        margin-bottom: 0.35rem;
+      }
+
+      .project-name,
+      .project-card.large .project-name {
+        font-size: 1.4rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .project-meta {
+        font-size: 0.55rem;
+      }
+
+      .services,
+      .process,
+      .testimonial,
+      .contact,
+      .current-section,
+      .education-section {
+        padding: 4.5rem 1.25rem;
+      }
+
+      .services-grid,
+      .process-steps,
+      .education-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-item,
+      .process-step,
+      .education-card {
+        padding: 2rem 1.5rem;
+      }
+
+      .photography {
+        padding: 4.5rem 0 !important;
+      }
+
+      .photo-header {
+        padding: 0 1.25rem;
+        margin-bottom: 2rem;
+      }
+
+      #photoStrip {
+        animation-name: photoLoopMobile !important;
+      }
+
+      #photoStrip > div {
+        width: 240px !important;
+        height: 240px !important;
+      }
+
+      .photo-fade {
+        width: 40px !important;
+      }
+
+      .kn-row {
+        gap: 2rem !important;
+      }
+
+      .kn-card {
+        width: 100% !important;
+        max-width: 360px;
+      }
+
+      .kn-info h3 {
+        font-size: 2.1rem !important;
+      }
+
+      .testimonial::before {
+        font-size: 10rem;
+        top: -1rem;
+      }
+
+      .contact-title {
+        font-size: clamp(2.2rem, 9vw, 3.2rem);
+        margin-bottom: 2rem;
+      }
+
+      .contact-link {
+        padding: 1.15rem 0;
+        gap: 0.75rem;
+      }
+
+      .contact-link-value {
+        font-size: 1.05rem;
+        word-break: break-word;
+      }
+
+      .cta-btn {
+        padding: 1rem 1.6rem;
+        letter-spacing: 0.2em;
+        margin-top: 2rem;
+      }
+
+      .lightbox-inner {
+        width: 94vw;
+      }
+
+      .lightbox-close {
+        top: -2.6rem;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 1.25rem;
+        text-align: center;
+        padding: 2.5rem 1.25rem;
+      }
+
+      .footer-socials {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.25rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.9rem 1rem;
+        background: linear-gradient(to bottom, rgba(10, 10, 9, 0.85), rgba(10, 10, 9, 0));
+      }
+
+      .nav-logo {
+        font-size: 0.68rem;
+        letter-spacing: 0.28em;
+      }
+
+      .nav-links {
+        gap: 1.15rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .nav-links a {
+        font-size: 0.56rem;
+        letter-spacing: 0.16em;
+      }
+    }
   </style>
 </head>
 
@@ -1370,38 +1768,9 @@
         </div>
       </div>
 
-      <!-- Himalayan SVG Silhouette -->
-      <svg class="himalaya-silhouette" viewBox="0 0 1440 400" preserveAspectRatio="none"
-        xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="himGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#1a2a3a" stop-opacity="0.6" />
-            <stop offset="100%" stop-color="#0a0a09" stop-opacity="0" />
-          </linearGradient>
-          <linearGradient id="snowGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#c8d4e0" stop-opacity="0.8" />
-            <stop offset="30%" stop-color="#8a9bb0" stop-opacity="0.4" />
-            <stop offset="100%" stop-color="#1a2a3a" stop-opacity="0" />
-          </linearGradient>
-        </defs>
-        <!-- Background ridge -->
-        <path
-          d="M0,400 L0,280 L80,260 L150,290 L220,240 L290,250 L380,200 L460,220 L530,170 L600,190 L670,150 L740,160 L810,130 L880,145 L950,110 L1020,125 L1100,100 L1170,120 L1240,95 L1320,115 L1380,90 L1440,105 L1440,400 Z"
-          fill="#1a2535" opacity="0.5" />
-        <!-- Mid peaks -->
-        <path
-          d="M0,400 L0,320 L100,300 L180,310 L260,270 L340,280 L420,240 L500,250 L580,210 L650,225 L720,185 L800,200 L880,165 L950,175 L1030,140 L1120,155 L1200,130 L1280,145 L1360,120 L1440,135 L1440,400 Z"
-          fill="#0f1d2e" opacity="0.7" />
-        <!-- Foreground -->
-        <path
-          d="M0,400 L0,350 L120,330 L200,340 L300,310 L400,325 L500,295 L580,305 L660,280 L740,290 L820,270 L900,278 L980,258 L1060,265 L1140,248 L1220,255 L1300,240 L1380,248 L1440,235 L1440,400 Z"
-          fill="#0a0a09" />
-        <!-- Snow caps -->
-        <path d="M950,110 L930,140 L960,145 L970,120 Z" fill="#d4dde8" opacity="0.5" />
-        <path d="M1100,100 L1080,125 L1110,128 L1120,108 Z" fill="#d4dde8" opacity="0.5" />
-        <path d="M1240,95 L1220,118 L1252,122 L1258,100 Z" fill="#d4dde8" opacity="0.5" />
-        <path d="M670,150 L652,175 L678,180 L686,158 Z" fill="#c8d4e0" opacity="0.4" />
-      </svg>
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="multimedia/showreel.mp4" type="video/mp4" />
+      </video>
     </div>
     <div class="hero-gradient"></div>
 
@@ -1444,13 +1813,13 @@
       <h2 class="work-title">Selected<br><em>Work</em></h2>
       <a href="#" class="view-all">View Full Reel &nbsp;→</a>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;grid-auto-rows:1fr;margin-bottom:12px;">
+    <div class="work-row">
       <div style="position:relative;display:flex;flex-direction:column;">
         <div class="project-card reveal" id="docsCard" onclick="toggleDocs(event)" style="cursor:none;flex:1;">
           <div class="project-bg bg-mountains"></div>
           <div class="yt-thumb cycle-thumb"
-            data-thumbs="https://img.youtube.com/vi/aoQ-mhQdpqs/hqdefault.jpg,https://img.youtube.com/vi/cmcXgzE9YuU/hqdefault.jpg"
-            style="position:absolute;inset:0;background-image:url('https://img.youtube.com/vi/aoQ-mhQdpqs/hqdefault.jpg');background-size:cover;background-position:center;transition:opacity 0.8s ease;">
+            data-thumbs="https://img.youtube.com/vi/aoQ-mhQdpqs/maxresdefault.jpg,https://img.youtube.com/vi/cmcXgzE9YuU/maxresdefault.jpg"
+            style="position:absolute;inset:0;background-image:url('https://img.youtube.com/vi/aoQ-mhQdpqs/maxresdefault.jpg');background-size:cover;background-position:center;transition:opacity 0.8s ease;">
           </div>
           <div class="project-overlay" style="pointer-events:none;"></div>
           <div class="project-info">
@@ -1470,7 +1839,7 @@
               onmouseover="this.style.background='rgba(200,82,42,0.1)'"
               onmouseout="this.style.background='transparent'">
               <div
-                style="width:56px;height:36px;background-image:url('https://img.youtube.com/vi/aoQ-mhQdpqs/hqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
+                style="width:64px;height:36px;background-image:url('https://img.youtube.com/vi/aoQ-mhQdpqs/mqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
               </div>
               <div style="flex:1;">
                 <p
@@ -1487,7 +1856,7 @@
               onmouseover="this.style.background='rgba(200,82,42,0.1)'"
               onmouseout="this.style.background='transparent'">
               <div
-                style="width:56px;height:36px;background-image:url('https://img.youtube.com/vi/cmcXgzE9YuU/hqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
+                style="width:64px;height:36px;background-image:url('https://img.youtube.com/vi/cmcXgzE9YuU/mqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
               </div>
               <div style="flex:1;">
                 <p
@@ -1508,8 +1877,8 @@
           style="cursor:none;flex:1;">
           <div class="project-bg bg-portrait"></div>
           <div class="yt-thumb cycle-thumb"
-            data-thumbs="https://img.youtube.com/vi/5qhVNNVsqSU/hqdefault.jpg,https://img.youtube.com/vi/rJjMiUcTsfA/hqdefault.jpg,https://img.youtube.com/vi/6J66D12FOC0/hqdefault.jpg,https://img.youtube.com/vi/6rXNAoydF7U/hqdefault.jpg"
-            style="position:absolute;inset:0;background-image:url('https://img.youtube.com/vi/5qhVNNVsqSU/hqdefault.jpg');background-size:cover;background-position:center;transition:opacity 0.8s ease;">
+            data-thumbs="https://img.youtube.com/vi/5qhVNNVsqSU/maxresdefault.jpg,https://img.youtube.com/vi/rJjMiUcTsfA/maxresdefault.jpg,https://img.youtube.com/vi/6J66D12FOC0/maxresdefault.jpg,https://img.youtube.com/vi/6rXNAoydF7U/maxresdefault.jpg"
+            style="position:absolute;inset:0;background-image:url('https://img.youtube.com/vi/5qhVNNVsqSU/maxresdefault.jpg');background-size:cover;background-position:center;transition:opacity 0.8s ease;">
           </div>
           <div class="project-overlay" style="pointer-events:none;"></div>
           <div class="project-info">
@@ -1529,7 +1898,7 @@
               onmouseover="this.style.background='rgba(200,82,42,0.1)'"
               onmouseout="this.style.background='transparent'">
               <div
-                style="width:56px;height:36px;background-image:url('https://img.youtube.com/vi/5qhVNNVsqSU/hqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
+                style="width:64px;height:36px;background-image:url('https://img.youtube.com/vi/5qhVNNVsqSU/mqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
               </div>
               <div style="flex:1;">
                 <p
@@ -1546,7 +1915,7 @@
               onmouseover="this.style.background='rgba(200,82,42,0.1)'"
               onmouseout="this.style.background='transparent'">
               <div
-                style="width:56px;height:36px;background-image:url('https://img.youtube.com/vi/rJjMiUcTsfA/hqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
+                style="width:64px;height:36px;background-image:url('https://img.youtube.com/vi/rJjMiUcTsfA/mqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
               </div>
               <div style="flex:1;">
                 <p
@@ -1563,7 +1932,7 @@
               onmouseover="this.style.background='rgba(200,82,42,0.1)'"
               onmouseout="this.style.background='transparent'">
               <div
-                style="width:56px;height:36px;background-image:url('https://img.youtube.com/vi/6J66D12FOC0/hqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
+                style="width:64px;height:36px;background-image:url('https://img.youtube.com/vi/6J66D12FOC0/mqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
               </div>
               <div style="flex:1;">
                 <p
@@ -1580,7 +1949,7 @@
               onmouseover="this.style.background='rgba(200,82,42,0.1)'"
               onmouseout="this.style.background='transparent'">
               <div
-                style="width:56px;height:36px;background-image:url('https://img.youtube.com/vi/6rXNAoydF7U/hqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
+                style="width:64px;height:36px;background-image:url('https://img.youtube.com/vi/6rXNAoydF7U/mqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
               </div>
               <div style="flex:1;">
                 <p
@@ -1596,13 +1965,13 @@
         </div>
       </div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;grid-auto-rows:1fr;margin-bottom:12px;">
+    <div class="work-row">
       <div style="position:relative;display:flex;flex-direction:column;">
         <div class="project-card reveal" id="musicCard" onclick="toggleMusic(event)" style="cursor:none;flex:1;">
           <div class="project-bg bg-brand"></div>
           <div class="yt-thumb cycle-thumb"
-            data-thumbs="https://img.youtube.com/vi/m2Grt8KE77M/hqdefault.jpg,https://img.youtube.com/vi/6OwxfSysyMs/hqdefault.jpg,https://img.youtube.com/vi/F0C0zcpC5rU/hqdefault.jpg,https://img.youtube.com/vi/Yr0Z7c6DrsI/hqdefault.jpg,https://img.youtube.com/vi/NoKZL8sKF1c/hqdefault.jpg,-VcAvKy_TmQ"
-            style="position:absolute;inset:0;background-image:url('https://img.youtube.com/vi/m2Grt8KE77M/hqdefault.jpg');background-size:cover;background-position:center;transition:opacity 0.8s ease;">
+            data-thumbs="https://img.youtube.com/vi/m2Grt8KE77M/maxresdefault.jpg,https://img.youtube.com/vi/6OwxfSysyMs/maxresdefault.jpg,https://img.youtube.com/vi/F0C0zcpC5rU/maxresdefault.jpg,https://img.youtube.com/vi/Yr0Z7c6DrsI/maxresdefault.jpg,https://img.youtube.com/vi/NoKZL8sKF1c/maxresdefault.jpg,https://img.youtube.com/vi/-VcAvKy_TmQ/maxresdefault.jpg"
+            style="position:absolute;inset:0;background-image:url('https://img.youtube.com/vi/m2Grt8KE77M/maxresdefault.jpg');background-size:cover;background-position:center;transition:opacity 0.8s ease;">
           </div>
           <div class="project-overlay" style="pointer-events:none;"></div>
           <div class="project-info">
@@ -1622,7 +1991,7 @@
               onmouseover="this.style.background='rgba(200,82,42,0.1)'"
               onmouseout="this.style.background='transparent'">
               <div
-                style="width:56px;height:36px;background-image:url('https://img.youtube.com/vi/m2Grt8KE77M/hqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
+                style="width:64px;height:36px;background-image:url('https://img.youtube.com/vi/m2Grt8KE77M/mqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
               </div>
               <div style="flex:1;">
                 <p
@@ -1639,7 +2008,7 @@
               onmouseover="this.style.background='rgba(200,82,42,0.1)'"
               onmouseout="this.style.background='transparent'">
               <div
-                style="width:56px;height:36px;background-image:url('https://img.youtube.com/vi/6OwxfSysyMs/hqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
+                style="width:64px;height:36px;background-image:url('https://img.youtube.com/vi/6OwxfSysyMs/mqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
               </div>
               <div style="flex:1;">
                 <p
@@ -1655,7 +2024,7 @@
               onmouseover="this.style.background='rgba(200,82,42,0.1)'"
               onmouseout="this.style.background='transparent'">
               <div
-                style="width:56px;height:36px;background-image:url('https://img.youtube.com/vi/F0C0zcpC5rU/hqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
+                style="width:64px;height:36px;background-image:url('https://img.youtube.com/vi/F0C0zcpC5rU/mqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
               </div>
               <div style="flex:1;">
                 <p
@@ -1671,7 +2040,7 @@
               onmouseover="this.style.background='rgba(200,82,42,0.1)'"
               onmouseout="this.style.background='transparent'">
               <div
-                style="width:56px;height:36px;background-image:url('https://img.youtube.com/vi/Yr0Z7c6DrsI/hqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
+                style="width:64px;height:36px;background-image:url('https://img.youtube.com/vi/Yr0Z7c6DrsI/mqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
               </div>
               <div style="flex:1;">
                 <p
@@ -1687,7 +2056,7 @@
               onmouseover="this.style.background='rgba(200,82,42,0.1)'"
               onmouseout="this.style.background='transparent'">
               <div
-                style="width:56px;height:36px;background-image:url('https://img.youtube.com/vi/NoKZL8sKF1c/hqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
+                style="width:64px;height:36px;background-image:url('https://img.youtube.com/vi/NoKZL8sKF1c/mqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
               </div>
               <div style="flex:1;">
                 <p
@@ -1703,7 +2072,7 @@
               onmouseover="this.style.background='rgba(200,82,42,0.1)'"
               onmouseout="this.style.background='transparent'">
               <div
-                style="width:56px;height:36px;background-image:url('https://img.youtube.com/vi/-VcAvKy_TmQ/hqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
+                style="width:64px;height:36px;background-image:url('https://img.youtube.com/vi/-VcAvKy_TmQ/mqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
               </div>
               <div style="flex:1;">
                 <p
@@ -1722,8 +2091,8 @@
         <div class="project-card reveal" id="ueCard" onclick="toggleUE(event)" style="cursor:none;flex:1;">
           <div class="project-bg bg-doc"></div>
           <div class="yt-thumb cycle-thumb"
-            data-thumbs="https://img.youtube.com/vi/GldLRgKxsMk/hqdefault.jpg,https://img.youtube.com/vi/0kApVrWqgAE/hqdefault.jpg,https://img.youtube.com/vi/VeC3FWjIR1s/hqdefault.jpg,https://img.youtube.com/vi/063WpMu9zzw/hqdefault.jpg,https://img.youtube.com/vi/eyxaug3Rpw4/hqdefault.jpg,https://img.youtube.com/vi/RM3shta3Fg8/hqdefault.jpg"
-            style="position:absolute;inset:0;background-image:url('https://img.youtube.com/vi/GldLRgKxsMk/hqdefault.jpg');background-size:cover;background-position:center;transition:opacity 0.8s ease;">
+            data-thumbs="https://img.youtube.com/vi/GldLRgKxsMk/maxresdefault.jpg,https://img.youtube.com/vi/0kApVrWqgAE/maxresdefault.jpg,https://img.youtube.com/vi/VeC3FWjIR1s/maxresdefault.jpg,https://img.youtube.com/vi/063WpMu9zzw/maxresdefault.jpg,https://img.youtube.com/vi/eyxaug3Rpw4/maxresdefault.jpg,https://img.youtube.com/vi/RM3shta3Fg8/maxresdefault.jpg"
+            style="position:absolute;inset:0;background-image:url('https://img.youtube.com/vi/GldLRgKxsMk/maxresdefault.jpg');background-size:cover;background-position:center;transition:opacity 0.8s ease;">
           </div>
           <div class="project-overlay" style="pointer-events:none;"></div>
           <div class="project-info">
@@ -1743,7 +2112,7 @@
               onmouseover="this.style.background='rgba(200,82,42,0.1)'"
               onmouseout="this.style.background='transparent'">
               <div
-                style="width:56px;height:36px;background-image:url('https://img.youtube.com/vi/GldLRgKxsMk/hqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
+                style="width:64px;height:36px;background-image:url('https://img.youtube.com/vi/GldLRgKxsMk/mqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
               </div>
               <div style="flex:1;">
                 <p
@@ -1760,7 +2129,7 @@
               onmouseover="this.style.background='rgba(200,82,42,0.1)'"
               onmouseout="this.style.background='transparent'">
               <div
-                style="width:56px;height:36px;background-image:url('https://img.youtube.com/vi/0kApVrWqgAE/hqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
+                style="width:64px;height:36px;background-image:url('https://img.youtube.com/vi/0kApVrWqgAE/mqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
               </div>
               <div style="flex:1;">
                 <p
@@ -1777,7 +2146,7 @@
               onmouseover="this.style.background='rgba(200,82,42,0.1)'"
               onmouseout="this.style.background='transparent'">
               <div
-                style="width:56px;height:36px;background-image:url('https://img.youtube.com/vi/VeC3FWjIR1s/hqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
+                style="width:64px;height:36px;background-image:url('https://img.youtube.com/vi/VeC3FWjIR1s/mqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
               </div>
               <div style="flex:1;">
                 <p
@@ -1794,7 +2163,7 @@
               onmouseover="this.style.background='rgba(200,82,42,0.1)'"
               onmouseout="this.style.background='transparent'">
               <div
-                style="width:56px;height:36px;background-image:url('https://img.youtube.com/vi/063WpMu9zzw/hqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
+                style="width:64px;height:36px;background-image:url('https://img.youtube.com/vi/063WpMu9zzw/mqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
               </div>
               <div style="flex:1;">
                 <p
@@ -1811,7 +2180,7 @@
               onmouseover="this.style.background='rgba(200,82,42,0.1)'"
               onmouseout="this.style.background='transparent'">
               <div
-                style="width:56px;height:36px;background-image:url('https://img.youtube.com/vi/eyxaug3Rpw4/hqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
+                style="width:64px;height:36px;background-image:url('https://img.youtube.com/vi/eyxaug3Rpw4/mqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
               </div>
               <div style="flex:1;">
                 <p
@@ -1828,7 +2197,7 @@
               onmouseover="this.style.background='rgba(200,82,42,0.1)'"
               onmouseout="this.style.background='transparent'">
               <div
-                style="width:56px;height:36px;background-image:url('https://img.youtube.com/vi/RM3shta3Fg8/hqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
+                style="width:64px;height:36px;background-image:url('https://img.youtube.com/vi/RM3shta3Fg8/mqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
               </div>
               <div style="flex:1;">
                 <p
@@ -1844,13 +2213,13 @@
         </div>
       </div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;grid-auto-rows:1fr;margin-bottom:12px;">
+    <div class="work-row">
       <div style="position:relative;display:flex;flex-direction:column;">
         <div class="project-card reveal" id="cinemaCard" onclick="toggleCinema(event)" style="cursor:none;flex:1;">
           <div class="project-bg bg-city"></div>
           <div class="yt-thumb cycle-thumb"
-            data-thumbs="https://img.youtube.com/vi/KfocacxSIM8/hqdefault.jpg,https://img.youtube.com/vi/Jt9_GnakXDU/hqdefault.jpg,https://img.youtube.com/vi/HiK3vcYJcO8/hqdefault.jpg,multimedia/perfect-god-still.webp"
-            style="position:absolute;inset:0;background-image:url('https://img.youtube.com/vi/KfocacxSIM8/hqdefault.jpg');background-size:cover;background-position:center;transition:opacity 0.8s ease;">
+            data-thumbs="https://img.youtube.com/vi/KfocacxSIM8/maxresdefault.jpg,https://img.youtube.com/vi/Jt9_GnakXDU/maxresdefault.jpg,https://img.youtube.com/vi/HiK3vcYJcO8/maxresdefault.jpg,multimedia/perfect-god-still.webp"
+            style="position:absolute;inset:0;background-image:url('https://img.youtube.com/vi/KfocacxSIM8/maxresdefault.jpg');background-size:cover;background-position:center;transition:opacity 0.8s ease;">
           </div>
           <div class="project-overlay" style="pointer-events:none;"></div>
           <div class="project-info">
@@ -1870,7 +2239,7 @@
               onmouseover="this.style.background='rgba(200,82,42,0.1)'"
               onmouseout="this.style.background='transparent'">
               <div
-                style="width:56px;height:36px;background-image:url('https://img.youtube.com/vi/KfocacxSIM8/hqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
+                style="width:64px;height:36px;background-image:url('https://img.youtube.com/vi/KfocacxSIM8/mqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
               </div>
               <div style="flex:1;">
                 <p
@@ -1887,7 +2256,7 @@
               onmouseover="this.style.background='rgba(200,82,42,0.1)'"
               onmouseout="this.style.background='transparent'">
               <div
-                style="width:56px;height:36px;background-image:url('https://img.youtube.com/vi/Jt9_GnakXDU/hqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
+                style="width:64px;height:36px;background-image:url('https://img.youtube.com/vi/Jt9_GnakXDU/mqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
               </div>
               <div style="flex:1;">
                 <p
@@ -1903,7 +2272,7 @@
               onmouseover="this.style.background='rgba(200,82,42,0.1)'"
               onmouseout="this.style.background='transparent'">
               <div
-                style="width:56px;height:36px;background-image:url('https://img.youtube.com/vi/HiK3vcYJcO8/hqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
+                style="width:64px;height:36px;background-image:url('https://img.youtube.com/vi/HiK3vcYJcO8/mqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
               </div>
               <div style="flex:1;">
                 <p
@@ -1920,7 +2289,7 @@
               onmouseover="this.style.background='rgba(200,82,42,0.1)'"
               onmouseout="this.style.background='transparent'">
               <div
-                style="width:56px;height:36px;background-image:url('multimedia/perfect-god-thumb.jpg');background-size:cover;background-position:center;flex-shrink:0;">
+                style="width:64px;height:36px;background-image:url('multimedia/perfect-god-thumb.jpg');background-size:cover;background-position:center;flex-shrink:0;">
               </div>
               <div style="flex:1;">
                 <p
@@ -1939,8 +2308,8 @@
         <div class="project-card reveal" id="otherCard" onclick="toggleOther(event)" style="cursor:none;flex:1;">
           <div class="project-bg bg-city"></div>
           <div class="yt-thumb cycle-thumb"
-            data-thumbs="https://img.youtube.com/vi/D4SFA1kDY2c/hqdefault.jpg,https://img.youtube.com/vi/d9rar3sI53A/hqdefault.jpg"
-            style="position:absolute;inset:0;background-image:url('https://img.youtube.com/vi/D4SFA1kDY2c/hqdefault.jpg');background-size:cover;background-position:center;transition:opacity 0.8s ease;">
+            data-thumbs="https://img.youtube.com/vi/D4SFA1kDY2c/maxresdefault.jpg,https://img.youtube.com/vi/d9rar3sI53A/maxresdefault.jpg"
+            style="position:absolute;inset:0;background-image:url('https://img.youtube.com/vi/D4SFA1kDY2c/maxresdefault.jpg');background-size:cover;background-position:center;transition:opacity 0.8s ease;">
           </div>
           <div class="project-overlay" style="pointer-events:none;"></div>
           <div class="project-info">
@@ -1960,7 +2329,7 @@
               onmouseover="this.style.background='rgba(200,82,42,0.1)'"
               onmouseout="this.style.background='transparent'">
               <div
-                style="width:56px;height:36px;background-image:url('https://img.youtube.com/vi/D4SFA1kDY2c/hqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
+                style="width:64px;height:36px;background-image:url('https://img.youtube.com/vi/D4SFA1kDY2c/mqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
               </div>
               <div style="flex:1;">
                 <p
@@ -1977,7 +2346,7 @@
               onmouseover="this.style.background='rgba(200,82,42,0.1)'"
               onmouseout="this.style.background='transparent'">
               <div
-                style="width:56px;height:36px;background-image:url('https://img.youtube.com/vi/d9rar3sI53A/hqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
+                style="width:64px;height:36px;background-image:url('https://img.youtube.com/vi/d9rar3sI53A/mqdefault.jpg');background-size:cover;background-position:center;flex-shrink:0;">
               </div>
               <div style="flex:1;">
                 <p
@@ -2032,7 +2401,7 @@
   <!-- SERVICES -->
   <!-- PHOTOGRAPHY SECTION -->
   <section class="photography" id="photography" style="background:var(--black);padding:6rem 0;">
-    <div style="padding:0 4rem;margin-bottom:3rem;">
+    <div class="photo-header">
       <div class="section-label reveal" style="margin-bottom:1.2rem;">Through My Lens</div>
       <h2 class="reveal"
         style="font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,3.5vw,4rem);line-height:1.05;letter-spacing:-0.02em;">
@@ -2219,10 +2588,10 @@
 
 
       <!-- Cinematic fade edges -->
-      <div
+      <div class="photo-fade"
         style="position:absolute;top:0;left:0;width:120px;height:100%;background:linear-gradient(to right,var(--black),transparent);pointer-events:none;z-index:2;">
       </div>
-      <div
+      <div class="photo-fade"
         style="position:absolute;top:0;right:0;width:120px;height:100%;background:linear-gradient(to left,var(--black),transparent);pointer-events:none;z-index:2;">
       </div>
     </div>
@@ -2238,6 +2607,16 @@
         }
       }
 
+      @keyframes photoLoopMobile {
+        0% {
+          transform: translateX(0px);
+        }
+
+        100% {
+          transform: translateX(-1792px);
+        }
+      }
+
       #photoStrip:hover {
         animation-play-state: paused;
       }
@@ -2245,130 +2624,56 @@
   </section>
 
   <!-- CLIENTS -->
-  <section class="clients"
-    style="background:var(--black);padding:6rem 4rem;border-top:1px solid rgba(255,255,255,0.04);">
+  <section class="clients">
     <p class="reveal"
       style="font-family:var(--sans);font-size:0.9rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--cream);text-align:center;margin-bottom:4rem;">
       Worked With</p>
 
-    <!-- Row 1 — 3 logos -->
-    <div class="reveal"
-      style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:660px;margin:0 auto 12px;">
-      <div style="
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        padding:1.5rem 2rem;
-        background:rgba(255,255,255,0.06);
-        border:1px solid rgba(255,255,255,0.08);
-        border-radius:4px;
-        transition:background 0.3s, border-color 0.3s, transform 0.3s;
-      " onmouseover="this.style.background='rgba(255,255,255,0.12)';this.style.borderColor='rgba(200,82,42,0.4)';this.style.transform='translateY(-2px)'"
-        onmouseout="this.style.background='rgba(255,255,255,0.06)';this.style.borderColor='rgba(255,255,255,0.08)';this.style.transform='translateY(0)'">
-        <img width="200" height="67" loading="lazy" decoding="async" src="multimedia/logo-samson.jpg"
-          alt="Samson Film Production" title="Samson Film Production"
-          style="max-height:46px;max-width:130px;width:auto;height:auto;object-fit:contain;display:block;" />
+    <div class="clients-rows">
+      <!-- Row 1 — 4 logos -->
+      <div class="clients-row reveal">
+        <div class="client-logo-card">
+          <img width="200" height="67" loading="lazy" decoding="async" src="multimedia/logo-samson.jpg"
+            alt="Samson Film Production" title="Samson Film Production" />
+        </div>
+        <div class="client-logo-card">
+          <img width="80" height="80" loading="lazy" decoding="async" src="multimedia/logo-rp-production.jpg"
+            alt="RP Production" title="RP Production" />
+        </div>
+        <div class="client-logo-card">
+          <img width="80" height="80" loading="lazy" decoding="async" src="multimedia/logo-the-jatra.jpg"
+            alt="The Jatra" title="The Jatra" />
+        </div>
+        <div class="client-logo-card">
+          <img width="80" height="80" loading="lazy" decoding="async" src="multimedia/logo-g21-digital.jpg"
+            alt="G21 Digital" title="G21 Digital" />
+        </div>
       </div>
-      <div style="
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        padding:1.5rem 2rem;
-        background:rgba(255,255,255,0.06);
-        border:1px solid rgba(255,255,255,0.08);
-        border-radius:4px;
-        transition:background 0.3s, border-color 0.3s, transform 0.3s;
-      " onmouseover="this.style.background='rgba(255,255,255,0.12)';this.style.borderColor='rgba(200,82,42,0.4)';this.style.transform='translateY(-2px)'"
-        onmouseout="this.style.background='rgba(255,255,255,0.06)';this.style.borderColor='rgba(255,255,255,0.08)';this.style.transform='translateY(0)'">
-        <img width="80" height="80" loading="lazy" decoding="async" src="multimedia/logo-rp-production.jpg"
-          alt="RP Production" title="RP Production"
-          style="max-height:46px;max-width:130px;width:auto;height:auto;object-fit:contain;display:block;" />
-      </div>
-      <div style="
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        padding:1.5rem 2rem;
-        background:rgba(255,255,255,0.06);
-        border:1px solid rgba(255,255,255,0.08);
-        border-radius:4px;
-        transition:background 0.3s, border-color 0.3s, transform 0.3s;
-      " onmouseover="this.style.background='rgba(255,255,255,0.12)';this.style.borderColor='rgba(200,82,42,0.4)';this.style.transform='translateY(-2px)'"
-        onmouseout="this.style.background='rgba(255,255,255,0.06)';this.style.borderColor='rgba(255,255,255,0.08)';this.style.transform='translateY(0)'">
-        <img width="80" height="80" loading="lazy" decoding="async" src="multimedia/logo-the-jatra.jpg" alt="The Jatra"
-          title="The Jatra"
-          style="max-height:46px;max-width:130px;width:auto;height:auto;object-fit:contain;display:block;" />
-      </div>
-    </div>
 
-    <!-- Row 2 — 4 logos -->
-    <div class="reveal"
-      style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:660px;margin:0 auto;">
-      <div style="
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        padding:1.5rem 2rem;
-        background:rgba(255,255,255,0.06);
-        border:1px solid rgba(255,255,255,0.08);
-        border-radius:4px;
-        transition:background 0.3s, border-color 0.3s, transform 0.3s;
-      " onmouseover="this.style.background='rgba(255,255,255,0.12)';this.style.borderColor='rgba(200,82,42,0.4)';this.style.transform='translateY(-2px)'"
-        onmouseout="this.style.background='rgba(255,255,255,0.06)';this.style.borderColor='rgba(255,255,255,0.08)';this.style.transform='translateY(0)'">
-        <img width="80" height="80" loading="lazy" decoding="async" src="multimedia/logo-g21-digital.jpg"
-          alt="G21 Digital" title="G21 Digital"
-          style="max-height:46px;max-width:130px;width:auto;height:auto;object-fit:contain;display:block;" />
-      </div>
-      <div style="
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        padding:1.5rem 2rem;
-        background:rgba(255,255,255,0.06);
-        border:1px solid rgba(255,255,255,0.08);
-        border-radius:4px;
-        transition:background 0.3s, border-color 0.3s, transform 0.3s;
-      " onmouseover="this.style.background='rgba(255,255,255,0.12)';this.style.borderColor='rgba(200,82,42,0.4)';this.style.transform='translateY(-2px)'"
-        onmouseout="this.style.background='rgba(255,255,255,0.06)';this.style.borderColor='rgba(255,255,255,0.08)';this.style.transform='translateY(0)'">
-        <img width="113" height="80" loading="lazy" decoding="async" src="multimedia/logo-underexpose.jpg"
-          alt="Underexpose Productions" title="Underexpose Productions"
-          style="max-height:46px;max-width:130px;width:auto;height:auto;object-fit:contain;display:block;" />
-      </div>
-      <div style="
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        padding:1.5rem 2rem;
-        background:rgba(255,255,255,0.06);
-        border:1px solid rgba(255,255,255,0.08);
-        border-radius:4px;
-        transition:background 0.3s, border-color 0.3s, transform 0.3s;
-      " onmouseover="this.style.background='rgba(255,255,255,0.12)';this.style.borderColor='rgba(200,82,42,0.4)';this.style.transform='translateY(-2px)'"
-        onmouseout="this.style.background='rgba(255,255,255,0.06)';this.style.borderColor='rgba(255,255,255,0.08)';this.style.transform='translateY(0)'">
-        <img width="200" height="57" loading="lazy" decoding="async" src="multimedia/logo-noora-health.jpg"
-          alt="Noora Health" title="Noora Health"
-          style="max-height:46px;max-width:130px;width:auto;height:auto;object-fit:contain;display:block;" />
-      </div>
-      <div style="
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        padding:1.5rem 2rem;
-        background:rgba(255,255,255,0.06);
-        border:1px solid rgba(255,255,255,0.08);
-        border-radius:4px;
-        transition:background 0.3s, border-color 0.3s, transform 0.3s;
-      " onmouseover="this.style.background='rgba(255,255,255,0.12)';this.style.borderColor='rgba(200,82,42,0.4)';this.style.transform='translateY(-2px)'"
-        onmouseout="this.style.background='rgba(255,255,255,0.06)';this.style.borderColor='rgba(255,255,255,0.08)';this.style.transform='translateY(0)'">
-        <img width="113" height="80" loading="lazy" decoding="async" src="multimedia/logo-kathmandu-boutique.jpg"
-          alt="Kathmandu Boutique" title="Kathmandu Boutique"
-          style="max-height:46px;max-width:130px;width:auto;height:auto;object-fit:contain;display:block;" />
+      <!-- Row 2 — 4 logos -->
+      <div class="clients-row reveal">
+        <div class="client-logo-card">
+          <img width="113" height="80" loading="lazy" decoding="async" src="multimedia/logo-underexpose.jpg"
+            alt="Underexpose Productions" title="Underexpose Productions" />
+        </div>
+        <div class="client-logo-card">
+          <img width="200" height="57" loading="lazy" decoding="async" src="multimedia/logo-noora-health.jpg"
+            alt="Noora Health" title="Noora Health" />
+        </div>
+        <div class="client-logo-card">
+          <img width="113" height="80" loading="lazy" decoding="async" src="multimedia/logo-kathmandu-boutique.jpg"
+            alt="Kathmandu Boutique" title="Kathmandu Boutique" />
+        </div>
+        <div class="client-logo-card">
+          <img width="187" height="59" loading="lazy" decoding="async" src="multimedia/logo-nepal-film-production.webp"
+            alt="Nepal Film Production" title="Nepal Film Production" />
+        </div>
       </div>
     </div>
   </section>
 
   <!-- CURRENTLY WORKING -->
-  <section style="background:var(--ash);padding:8rem 4rem;position:relative;overflow:hidden;" id="current">
+  <section class="current-section" id="current">
 
     <!-- Timeline background -->
     <div aria-hidden="true"
@@ -2456,7 +2761,7 @@
   </section>
 
   <!-- EDUCATION -->
-  <section style="background:var(--ash);padding:7rem 4rem;">
+  <section class="education-section">
     <div style="max-width:900px;margin:0 auto;">
 
       <!-- Section title styled exactly like Selected Work -->
@@ -2465,11 +2770,10 @@
       </div>
 
       <!-- Two columns -->
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;">
+      <div class="education-grid">
 
         <!-- Bachelor -->
-        <div class="reveal"
-          style="background:var(--black);padding:3rem;text-align:center;border:1px solid rgba(255,255,255,0.04);transition:border-color 0.4s;"
+        <div class="reveal education-card"
           onmouseover="this.style.borderColor='rgba(200,82,42,0.3)'"
           onmouseout="this.style.borderColor='rgba(255,255,255,0.04)'">
           <p
@@ -2489,8 +2793,7 @@
         </div>
 
         <!-- Master -->
-        <div class="reveal"
-          style="background:var(--black);padding:3rem;text-align:center;border:1px solid rgba(255,255,255,0.04);transition:border-color 0.4s;"
+        <div class="reveal education-card"
           onmouseover="this.style.borderColor='rgba(200,82,42,0.3)'"
           onmouseout="this.style.borderColor='rgba(255,255,255,0.04)'">
           <p
@@ -2657,46 +2960,84 @@
     countEls.forEach(el => countObserver.observe(el));
 
 
-    // Cycling thumbnails — slow cinematic push-in, 8s per frame, soft crossfade while the push continues
-    document.querySelectorAll('.cycle-thumb').forEach(el => {
-      const thumbs = el.dataset.thumbs.split(/,(?=https?:|data:|multimedia\/)/);
-      if (thumbs.length < 2) return;
+    // Cycling thumbnails — static HD frames (no zoom), soft crossfade, with automatic YouTube video-frame fallback
+    function getThumbCandidates(src) {
+      const m = src.match(/^https:\/\/img\.youtube\.com\/vi\/([^/]+)\//);
+      if (!m) return [src];
+      const base = `https://img.youtube.com/vi/${m[1]}/`;
+      return [
+        src,
+        base + 'maxres1.jpg',
+        base + 'maxres2.jpg',
+        base + 'sddefault.jpg',
+        base + 'hqdefault.jpg',
+        base + 'hq1.jpg'
+      ].filter((url, i, arr) => arr.indexOf(url) === i);
+    }
 
-      thumbs.forEach(src => { const img = new Image(); img.src = src; });
+    function resolveBestThumb(src) {
+      const candidates = getThumbCandidates(src);
+      return new Promise(resolve => {
+        let i = 0;
+        function tryNext() {
+          if (i >= candidates.length) { resolve(src); return; }
+          const url = candidates[i++];
+          const img = new Image();
+          img.onload = () => {
+            // YouTube returns a 120x90 gray placeholder when a thumbnail variant doesn't exist
+            if (img.naturalWidth > 120) resolve(url);
+            else tryNext();
+          };
+          img.onerror = tryNext;
+          img.src = url;
+        }
+        tryNext();
+      });
+    }
+
+    document.querySelectorAll('.cycle-thumb').forEach(el => {
+      const rawThumbs = el.dataset.thumbs.split(/,(?=https?:|data:|multimedia\/)/).map(s => s.trim()).filter(Boolean);
+      if (rawThumbs.length === 0) return;
+
+      const resolved = rawThumbs.slice();
+      rawThumbs.forEach((src, i) => {
+        resolveBestThumb(src).then(best => {
+          resolved[i] = best;
+          if (i === 0 && idx === 0 && layers[cur] === el) {
+            el.style.backgroundImage = `url('${best}')`;
+          }
+        });
+      });
 
       const HOLD = 8000;      // time each frame is on screen before the next begins to appear
-      const FADE = 1600;      // crossfade length
-      const ZOOM = 1.14;      // end scale of the push-in
-      const DUR = HOLD + FADE;
+      const FADE = 1200;      // soft crossfade length (no zoom)
 
       const layer2 = document.createElement('div');
-      layer2.style.cssText = 'position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;will-change:transform,opacity;';
+      layer2.style.cssText = 'position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;will-change:opacity;';
       el.parentNode.insertBefore(layer2, el.nextSibling);
-      el.style.willChange = 'transform,opacity';
+      el.style.willChange = 'opacity';
 
       const layers = [el, layer2];
       let cur = 0, idx = 0;
 
-      function start(layer, fadeIn) {
+      if (rawThumbs.length < 2) return;
+
+      function crossfadeTo(layer) {
         layer.style.transition = 'none';
-        layer.style.transform = 'scale(1)';
-        layer.style.opacity = fadeIn ? '0' : '1';
+        layer.style.transform = 'none';
+        layer.style.opacity = '0';
         void layer.offsetWidth;
-        layer.style.transition = `transform ${DUR}ms linear, opacity ${FADE}ms ease-in-out`;
-        layer.style.transform = `scale(${ZOOM})`;
+        layer.style.transition = `opacity ${FADE}ms ease-in-out`;
         layer.style.opacity = '1';
       }
-
-      start(el, false);
 
       setInterval(() => {
         const old = layers[cur];
         const next = layers[1 - cur];
-        idx = (idx + 1) % thumbs.length;
-        next.style.transition = 'none';
-        next.style.backgroundImage = `url('${thumbs[idx]}')`;
+        idx = (idx + 1) % resolved.length;
+        next.style.backgroundImage = `url('${resolved[idx]}')`;
         old.parentNode.insertBefore(next, old.nextSibling);   // incoming layer sits on top
-        start(next, true);
+        crossfadeTo(next);
         cur = 1 - cur;
       }, HOLD);
     });
