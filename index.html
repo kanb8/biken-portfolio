@@ -1420,7 +1420,9 @@
     }
 
     /* Hide custom cursor on touch devices */
-    @media (hover: none), (pointer: coarse) {
+    @media (hover: none),
+    (pointer: coarse) {
+
       body,
       .project-card,
       .project-card[data-video],
@@ -1615,7 +1617,7 @@
         animation-name: photoLoopMobile !important;
       }
 
-      #photoStrip > div {
+      #photoStrip>div {
         width: 240px !important;
         height: 240px !important;
       }
@@ -1626,11 +1628,6 @@
 
       .kn-row {
         gap: 2rem !important;
-      }
-
-      .kn-card {
-        width: 100% !important;
-        max-width: 360px;
       }
 
       .kn-info h3 {
@@ -2402,11 +2399,7 @@
   <!-- PHOTOGRAPHY SECTION -->
   <section class="photography" id="photography" style="background:var(--black);padding:6rem 0;">
     <div class="photo-header">
-      <div class="section-label reveal" style="margin-bottom:1.2rem;">Through My Lens</div>
-      <h2 class="reveal"
-        style="font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,3.5vw,4rem);line-height:1.05;letter-spacing:-0.02em;">
-        I also love<br><em style="color:var(--gold);font-style:italic;">taking photos</em>
-      </h2>
+      <div class="section-label reveal" style="margin-bottom:0;">Through My Lens</div>
     </div>
 
     <div style="overflow:hidden;width:100%;position:relative;">
@@ -2414,175 +2407,126 @@
       display:flex;
       gap:16px;
       width:max-content;
-      animation:photoLoop 22s linear infinite;
     ">
         <div style="flex-shrink:0;width:320px;height:320px;overflow:hidden;position:relative;background:var(--ash);">
-          <img width="640" height="640" loading="lazy" decoding="async" src="multimedia/photo-balloon-seller.webp"
-            alt="Balloon seller at dusk"
-            style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;"
-            onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" />
-          <div
-            style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,9,0.8) 0%,transparent 50%);pointer-events:none;">
-          </div>
-          <p
-            style="position:absolute;bottom:1.1rem;left:1.1rem;font-family:var(--mono);font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(242,237,228,0.8);margin:0;">
-            Kathmandu &nbsp;·&nbsp; Street</p>
-        </div>
-        <div style="flex-shrink:0;width:320px;height:320px;overflow:hidden;position:relative;background:var(--ash);">
-          <img width="640" height="640" loading="lazy" decoding="async" src="multimedia/photo-festival-crowd.webp"
-            alt="Aerial view of festival crowd"
-            style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;"
-            onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" />
-          <div
-            style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,9,0.8) 0%,transparent 50%);pointer-events:none;">
-          </div>
-          <p
-            style="position:absolute;bottom:1.1rem;left:1.1rem;font-family:var(--mono);font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(242,237,228,0.8);margin:0;">
-            Kathmandu &nbsp;·&nbsp; Festival</p>
-        </div>
-        <div style="flex-shrink:0;width:320px;height:320px;overflow:hidden;position:relative;background:var(--ash);">
-          <img width="640" height="640" loading="lazy" decoding="async" src="multimedia/photo-temple-elder.webp"
-            alt="Elder at ancient temple"
-            style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;"
-            onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" />
-          <div
-            style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,9,0.8) 0%,transparent 50%);pointer-events:none;">
-          </div>
-          <p
-            style="position:absolute;bottom:1.1rem;left:1.1rem;font-family:var(--mono);font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(242,237,228,0.8);margin:0;">
-            Pashupatinath &nbsp;·&nbsp; Temple</p>
-        </div>
-        <div style="flex-shrink:0;width:320px;height:320px;overflow:hidden;position:relative;background:var(--ash);">
-          <img width="640" height="640" loading="lazy" decoding="async" src="multimedia/photo-chess-elders.webp"
-            alt="Two elders playing chess"
-            style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;"
-            onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" />
-          <div
-            style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,9,0.8) 0%,transparent 50%);pointer-events:none;">
-          </div>
-          <p
-            style="position:absolute;bottom:1.1rem;left:1.1rem;font-family:var(--mono);font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(242,237,228,0.8);margin:0;">
-            Bhaktapur &nbsp;·&nbsp; Street</p>
-        </div>
-        <div style="flex-shrink:0;width:320px;height:320px;overflow:hidden;position:relative;background:var(--ash);">
           <img width="640" height="640" loading="lazy" decoding="async" src="multimedia/photo-himalayan-reflection.webp"
             alt="Himalayan peaks reflected"
             style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;"
             onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" />
-          <div
-            style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,9,0.8) 0%,transparent 50%);pointer-events:none;">
-          </div>
-          <p
-            style="position:absolute;bottom:1.1rem;left:1.1rem;font-family:var(--mono);font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(242,237,228,0.8);margin:0;">
-            Annapurna &nbsp;·&nbsp; Landscape</p>
         </div>
         <div style="flex-shrink:0;width:320px;height:320px;overflow:hidden;position:relative;background:var(--ash);">
           <img width="640" height="640" loading="lazy" decoding="async" src="multimedia/photo-plane-over-city.webp"
             alt="Plane over city wires"
             style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;"
             onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" />
-          <div
-            style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,9,0.8) 0%,transparent 50%);pointer-events:none;">
-          </div>
-          <p
-            style="position:absolute;bottom:1.1rem;left:1.1rem;font-family:var(--mono);font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(242,237,228,0.8);margin:0;">
-            Kathmandu &nbsp;·&nbsp; Urban</p>
         </div>
         <div style="flex-shrink:0;width:320px;height:320px;overflow:hidden;position:relative;background:var(--ash);">
           <img width="640" height="640" loading="lazy" decoding="async" src="multimedia/photo-street-mural.webp"
             alt="Man before street mural"
             style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;"
             onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" />
-          <div
-            style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,9,0.8) 0%,transparent 50%);pointer-events:none;">
-          </div>
-          <p
-            style="position:absolute;bottom:1.1rem;left:1.1rem;font-family:var(--mono);font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(242,237,228,0.8);margin:0;">
-            Kathmandu &nbsp;·&nbsp; Street</p>
         </div>
         <div style="flex-shrink:0;width:320px;height:320px;overflow:hidden;position:relative;background:var(--ash);">
           <img width="640" height="640" loading="lazy" decoding="async" src="multimedia/photo-balloon-seller.webp"
             alt="Balloon seller at dusk"
             style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;"
             onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" />
-          <div
-            style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,9,0.8) 0%,transparent 50%);pointer-events:none;">
-          </div>
-          <p
-            style="position:absolute;bottom:1.1rem;left:1.1rem;font-family:var(--mono);font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(242,237,228,0.8);margin:0;">
-            Kathmandu &nbsp;·&nbsp; Street</p>
         </div>
         <div style="flex-shrink:0;width:320px;height:320px;overflow:hidden;position:relative;background:var(--ash);">
           <img width="640" height="640" loading="lazy" decoding="async" src="multimedia/photo-festival-crowd.webp"
             alt="Aerial view of festival crowd"
             style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;"
             onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" />
-          <div
-            style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,9,0.8) 0%,transparent 50%);pointer-events:none;">
-          </div>
-          <p
-            style="position:absolute;bottom:1.1rem;left:1.1rem;font-family:var(--mono);font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(242,237,228,0.8);margin:0;">
-            Kathmandu &nbsp;·&nbsp; Festival</p>
         </div>
         <div style="flex-shrink:0;width:320px;height:320px;overflow:hidden;position:relative;background:var(--ash);">
           <img width="640" height="640" loading="lazy" decoding="async" src="multimedia/photo-temple-elder.webp"
             alt="Elder at ancient temple"
             style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;"
             onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" />
-          <div
-            style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,9,0.8) 0%,transparent 50%);pointer-events:none;">
-          </div>
-          <p
-            style="position:absolute;bottom:1.1rem;left:1.1rem;font-family:var(--mono);font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(242,237,228,0.8);margin:0;">
-            Pashupatinath &nbsp;·&nbsp; Temple</p>
         </div>
         <div style="flex-shrink:0;width:320px;height:320px;overflow:hidden;position:relative;background:var(--ash);">
           <img width="640" height="640" loading="lazy" decoding="async" src="multimedia/photo-chess-elders.webp"
             alt="Two elders playing chess"
             style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;"
             onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" />
-          <div
-            style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,9,0.8) 0%,transparent 50%);pointer-events:none;">
-          </div>
-          <p
-            style="position:absolute;bottom:1.1rem;left:1.1rem;font-family:var(--mono);font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(242,237,228,0.8);margin:0;">
-            Bhaktapur &nbsp;·&nbsp; Street</p>
+        </div>
+        <div style="flex-shrink:0;width:320px;height:320px;overflow:hidden;position:relative;background:var(--ash);">
+          <img width="640" height="640" loading="lazy" decoding="async" src="multimedia/photo-misty-trail.webp"
+            alt="Hikers on misty mountain trail"
+            style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;"
+            onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="flex-shrink:0;width:320px;height:320px;overflow:hidden;position:relative;background:var(--ash);">
+          <img width="640" height="640" loading="lazy" decoding="async" src="multimedia/photo-storm-clouds.webp"
+            alt="Storm clouds meeting bright cumulus"
+            style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;"
+            onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="flex-shrink:0;width:320px;height:320px;overflow:hidden;position:relative;background:var(--ash);">
+          <img width="640" height="640" loading="lazy" decoding="async" src="multimedia/photo-rooftop-monkey.webp"
+            alt="Monkey silhouette on rooftop at dusk"
+            style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;"
+            onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" />
         </div>
         <div style="flex-shrink:0;width:320px;height:320px;overflow:hidden;position:relative;background:var(--ash);">
           <img width="640" height="640" loading="lazy" decoding="async" src="multimedia/photo-himalayan-reflection.webp"
             alt="Himalayan peaks reflected"
             style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;"
             onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" />
-          <div
-            style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,9,0.8) 0%,transparent 50%);pointer-events:none;">
-          </div>
-          <p
-            style="position:absolute;bottom:1.1rem;left:1.1rem;font-family:var(--mono);font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(242,237,228,0.8);margin:0;">
-            Annapurna &nbsp;·&nbsp; Landscape</p>
         </div>
         <div style="flex-shrink:0;width:320px;height:320px;overflow:hidden;position:relative;background:var(--ash);">
           <img width="640" height="640" loading="lazy" decoding="async" src="multimedia/photo-plane-over-city.webp"
             alt="Plane over city wires"
             style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;"
             onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" />
-          <div
-            style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,9,0.8) 0%,transparent 50%);pointer-events:none;">
-          </div>
-          <p
-            style="position:absolute;bottom:1.1rem;left:1.1rem;font-family:var(--mono);font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(242,237,228,0.8);margin:0;">
-            Kathmandu &nbsp;·&nbsp; Urban</p>
         </div>
         <div style="flex-shrink:0;width:320px;height:320px;overflow:hidden;position:relative;background:var(--ash);">
           <img width="640" height="640" loading="lazy" decoding="async" src="multimedia/photo-street-mural.webp"
             alt="Man before street mural"
             style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;"
             onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" />
-          <div
-            style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,9,0.8) 0%,transparent 50%);pointer-events:none;">
-          </div>
-          <p
-            style="position:absolute;bottom:1.1rem;left:1.1rem;font-family:var(--mono);font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(242,237,228,0.8);margin:0;">
-            Kathmandu &nbsp;·&nbsp; Street</p>
+        </div>
+        <div style="flex-shrink:0;width:320px;height:320px;overflow:hidden;position:relative;background:var(--ash);">
+          <img width="640" height="640" loading="lazy" decoding="async" src="multimedia/photo-balloon-seller.webp"
+            alt="Balloon seller at dusk"
+            style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;"
+            onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="flex-shrink:0;width:320px;height:320px;overflow:hidden;position:relative;background:var(--ash);">
+          <img width="640" height="640" loading="lazy" decoding="async" src="multimedia/photo-festival-crowd.webp"
+            alt="Aerial view of festival crowd"
+            style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;"
+            onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="flex-shrink:0;width:320px;height:320px;overflow:hidden;position:relative;background:var(--ash);">
+          <img width="640" height="640" loading="lazy" decoding="async" src="multimedia/photo-temple-elder.webp"
+            alt="Elder at ancient temple"
+            style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;"
+            onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="flex-shrink:0;width:320px;height:320px;overflow:hidden;position:relative;background:var(--ash);">
+          <img width="640" height="640" loading="lazy" decoding="async" src="multimedia/photo-chess-elders.webp"
+            alt="Two elders playing chess"
+            style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;"
+            onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="flex-shrink:0;width:320px;height:320px;overflow:hidden;position:relative;background:var(--ash);">
+          <img width="640" height="640" loading="lazy" decoding="async" src="multimedia/photo-misty-trail.webp"
+            alt="Hikers on misty mountain trail"
+            style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;"
+            onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="flex-shrink:0;width:320px;height:320px;overflow:hidden;position:relative;background:var(--ash);">
+          <img width="640" height="640" loading="lazy" decoding="async" src="multimedia/photo-storm-clouds.webp"
+            alt="Storm clouds meeting bright cumulus"
+            style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;"
+            onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <div style="flex-shrink:0;width:320px;height:320px;overflow:hidden;position:relative;background:var(--ash);">
+          <img width="640" height="640" loading="lazy" decoding="async" src="multimedia/photo-rooftop-monkey.webp"
+            alt="Monkey silhouette on rooftop at dusk"
+            style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;"
+            onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'" />
         </div>
       </div>
 
@@ -2603,7 +2547,7 @@
         }
 
         100% {
-          transform: translateX(-2352px);
+          transform: translateX(-3360px);
         }
       }
 
@@ -2613,11 +2557,16 @@
         }
 
         100% {
-          transform: translateX(-1792px);
+          transform: translateX(-2560px);
         }
       }
 
-      #photoStrip:hover {
+      #photoStrip {
+        animation: photoLoop 31s linear infinite;
+      }
+
+      #photoStrip:hover,
+      #photoStrip:has(> div:hover) {
         animation-play-state: paused;
       }
     </style>
@@ -2687,45 +2636,190 @@
       <div class="section-label" style="margin-bottom:0;">Currently Working</div>
     </div>
 
-    <div class="kn-row" style="display:flex;align-items:center;gap:3.5rem;flex-wrap:wrap;position:relative;z-index:1;">
+    <div class="current-grid">
 
-      <!-- Khanal Niwas<!-- Khanal Niwas — static -->
-      <a class="kn-card" href="https://www.instagram.com/khanal_niwaas/" target="_blank" rel="noopener"
-        aria-label="Khanal Niwas on Instagram"
-        style="display:block;cursor:none;text-decoration:none;width:min(360px,100%);flex-shrink:0;border:1px solid rgba(255,255,255,0.08);overflow:hidden;">
-        <div style="aspect-ratio:4/5;overflow:hidden;">
-          <img width="720" height="900" loading="lazy" decoding="async" src="multimedia/khanal-niwas-poster.webp"
-            alt="Khanal Niwas"
-            style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:brightness(0.85) saturate(0.95);" />
+      <!-- Khanal Niwas -->
+      <div class="kn-row current-item">
+        <a class="kn-card" href="https://www.instagram.com/khanal_niwaas/" target="_blank" rel="noopener"
+          aria-label="Khanal Niwas on Instagram"
+          style="display:block;cursor:none;text-decoration:none;border:1px solid rgba(255,255,255,0.08);overflow:hidden;">
+          <div style="aspect-ratio:4/5;overflow:hidden;">
+            <img width="720" height="900" loading="lazy" decoding="async" src="multimedia/khanal-niwas-poster.webp"
+              alt="Khanal Niwas"
+              style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:brightness(0.95) saturate(1);" />
+          </div>
+        </a>
+        <div class="kn-info">
+          <p class="current-type">Web Series &nbsp;·&nbsp; Editor</p>
+          <h3 class="current-title">Khanal Niwas</h3>
+          <p class="current-meta">Dir. Ganesh Tiwari</p>
+          <div class="current-status">
+            <span class="current-dot"></span>
+            <span class="current-status-text">In Post-Production</span>
+          </div>
+          <div class="current-actions">
+            <a class="cta-btn" href="https://www.instagram.com/khanal_niwaas/" target="_blank" rel="noopener">Follow on
+              Instagram ↗</a>
+          </div>
         </div>
-      </a>
-      <div class="kn-info" style="max-width:26rem;">
-        <p
-          style="font-family:var(--mono);font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.9rem;">
-          Web Series &nbsp;·&nbsp; Editor</p>
-        <h3
-          style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:2.6rem;line-height:1.05;color:var(--cream);margin-bottom:0.8rem;">
-          Khanal Niwas</h3>
-        <p
-          style="font-family:var(--mono);font-size:0.62rem;color:var(--light-mist);letter-spacing:0.08em;margin-bottom:1.6rem;">
-          Dir. Ganesh Tiwari &nbsp;·&nbsp; Paper Cat Films</p>
-        <div
-          style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.45rem 0.9rem;border:1px solid rgba(184,149,90,0.5);background:rgba(10,10,9,0.55);margin-bottom:2rem;">
-          <span
-            style="width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block;animation:pulseDot 1.5s ease-in-out infinite;"></span>
-          <span
-            style="font-family:var(--mono);font-size:0.52rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--cream);">In
-            Post-Production</span>
-        </div>
-        <div>
-          <a class="cta-btn" href="https://www.instagram.com/khanal_niwaas/" target="_blank" rel="noopener"
-            style="margin-top:0;">Follow on Instagram ↗</a>
+      </div>
+
+      <!-- Perfect Match? -->
+      <div class="kn-row current-item">
+        <a class="kn-card kn-card-video" href="https://www.youtube.com/watch?v=XJ9xME3OXMY" target="_blank"
+          rel="noopener" aria-label="Watch Perfect Match? teaser on YouTube"
+          onclick="event.preventDefault();openLightbox('XJ9xME3OXMY');"
+          style="display:block;position:relative;cursor:none;text-decoration:none;border:1px solid rgba(255,255,255,0.08);overflow:hidden;">
+          <div style="aspect-ratio:4/5;overflow:hidden;">
+            <img width="1080" height="1350" loading="lazy" decoding="async" src="multimedia/Perfect%20match.webp"
+              alt="Perfect Match?"
+              style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:brightness(0.95) saturate(1);" />
+          </div>
+          <span class="poster-teaser-badge" aria-hidden="true">▶ &nbsp;Teaser</span>
+        </a>
+        <div class="kn-info">
+          <p class="current-type">Film &nbsp;·&nbsp; Editor</p>
+          <h3 class="current-title">Perfect Match?</h3>
+          <p class="current-meta">Dir. Ajay Pant</p>
+          <div class="current-status">
+            <span class="current-dot"></span>
+            <span class="current-status-text">In Post-Production</span>
+          </div>
+          <div class="current-actions">
+            <a class="cta-btn" href="https://www.instagram.com/perfectmatchfilm/" target="_blank" rel="noopener">Follow
+              on Instagram ↗</a>
+          </div>
         </div>
       </div>
 
     </div>
 
     <style>
+      .current-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 360px));
+        gap: 3.5rem 4rem;
+        justify-content: center;
+        align-items: start;
+        position: relative;
+        z-index: 1;
+      }
+
+      .current-item {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+        width: 100%;
+      }
+
+      .current-item .kn-card {
+        width: 100%;
+        flex-shrink: 0;
+      }
+
+      .current-item .kn-info {
+        width: 100%;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .current-type {
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 0.6rem;
+      }
+
+      .current-title {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-weight: 300;
+        font-size: 2.3rem;
+        line-height: 1.05;
+        color: var(--cream);
+        margin-bottom: 0.5rem;
+      }
+
+      .current-meta {
+        font-family: var(--mono);
+        font-size: 0.62rem;
+        color: var(--light-mist);
+        letter-spacing: 0.08em;
+        line-height: 1.55;
+        margin-bottom: 1.2rem;
+      }
+
+      .current-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.45rem 0.85rem;
+        border: 1px solid rgba(184, 149, 90, 0.5);
+        background: rgba(10, 10, 9, 0.55);
+        margin-bottom: 1.35rem;
+      }
+
+      .current-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--gold);
+        display: inline-block;
+        flex-shrink: 0;
+        animation: pulseDot 1.5s ease-in-out infinite;
+      }
+
+      .current-status-text {
+        font-family: var(--mono);
+        font-size: 0.52rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--cream);
+      }
+
+      .current-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.65rem;
+        width: 100%;
+      }
+
+      .current-actions .cta-btn {
+        margin-top: 0;
+        font-size: 0.6rem;
+        padding: 0.85rem 1.3rem;
+        letter-spacing: 0.16em;
+        white-space: nowrap;
+        min-width: 224px;
+        justify-content: space-between;
+      }
+
+      .poster-teaser-badge {
+        position: absolute;
+        top: 0.9rem;
+        right: 0.9rem;
+        padding: 0.4rem 0.75rem;
+        background: rgba(10, 10, 9, 0.72);
+        border: 1px solid rgba(200, 82, 42, 0.65);
+        backdrop-filter: blur(4px);
+        font-family: var(--mono);
+        font-size: 0.5rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--cream);
+        transition: background 0.3s, border-color 0.3s;
+      }
+
+      .kn-card-video:hover .poster-teaser-badge {
+        background: var(--ember);
+        border-color: var(--ember);
+      }
+
       .kn-card {
         transition: border-color 0.4s, box-shadow 0.4s;
       }
@@ -2741,6 +2835,13 @@
 
       .kn-card:hover img {
         transform: scale(1.03);
+      }
+
+      @media (max-width: 860px) {
+        .current-grid {
+          grid-template-columns: minmax(0, 360px);
+          gap: 3.5rem;
+        }
       }
 
       @keyframes pulseDot {
@@ -2773,8 +2874,7 @@
       <div class="education-grid">
 
         <!-- Bachelor -->
-        <div class="reveal education-card"
-          onmouseover="this.style.borderColor='rgba(200,82,42,0.3)'"
+        <div class="reveal education-card" onmouseover="this.style.borderColor='rgba(200,82,42,0.3)'"
           onmouseout="this.style.borderColor='rgba(255,255,255,0.04)'">
           <p
             style="font-family:var(--mono);font-size:0.6rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--mist);margin-bottom:2rem;">
@@ -2793,8 +2893,7 @@
         </div>
 
         <!-- Master -->
-        <div class="reveal education-card"
-          onmouseover="this.style.borderColor='rgba(200,82,42,0.3)'"
+        <div class="reveal education-card" onmouseover="this.style.borderColor='rgba(200,82,42,0.3)'"
           onmouseout="this.style.borderColor='rgba(255,255,255,0.04)'">
           <p
             style="font-family:var(--mono);font-size:0.6rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--mist);margin-bottom:2rem;">
